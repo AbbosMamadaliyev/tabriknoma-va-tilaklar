@@ -7,6 +7,9 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 class AdHelper {
   static bool get _useTestAds => kDebugMode;
 
+  /// `--dart-define=NO_ADS=true` turns every ad off (store screenshots). Off by default.
+  static const bool adsDisabled = bool.fromEnvironment('NO_ADS');
+
   /// In-memory only — resets when the app process is killed.
   static final Map<String, int> _sessionEntryCounts = {};
 
@@ -96,7 +99,7 @@ class AdHelper {
     AdSize size = AdSize.banner,
     required void Function(BannerAd ad) onLoaded,
   }) {
-    if (!Platform.isAndroid) return;
+    if (adsDisabled || !Platform.isAndroid) return;
 
     developer.log(
       'Loading banner unit=$adUnitId size=${size.width}x${size.height} test=$_useTestAds',
@@ -130,7 +133,7 @@ class AdHelper {
     int attempt = 0,
     int maxAttempts = 3,
   }) {
-    if (!Platform.isAndroid) return;
+    if (adsDisabled || !Platform.isAndroid) return;
 
     developer.log(
       'Loading interstitial unit=$adUnitId attempt=${attempt + 1} test=$_useTestAds',

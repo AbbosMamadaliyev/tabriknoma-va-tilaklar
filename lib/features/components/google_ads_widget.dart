@@ -52,6 +52,7 @@ class _GoogleAdsWidgetState extends State<GoogleAdsWidget> {
 
   @override
   Widget build(BuildContext context) {
+    if (AdHelper.adsDisabled) return const SizedBox.shrink();
     final bannerAd = _bannerAd;
     if (bannerAd == null) {
       return const SizedBox(height: 50);

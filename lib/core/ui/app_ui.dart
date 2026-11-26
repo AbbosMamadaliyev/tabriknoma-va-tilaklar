@@ -3,6 +3,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:tabriklar/assets/colors/app_colors.dart';
 import 'package:tabriklar/assets/themes/theme.dart';
 import 'package:tabriklar/features/components/google_ads_widget.dart';
+import 'package:tabriklar/domain/service/ad_helper.dart';
 
 /// Shared building blocks of the redesigned UI.
 /// Every screen is assembled from these so spacing, radii and color stay locked.
@@ -505,6 +506,7 @@ class BottomBannerBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AdHelper.adsDisabled) return const SizedBox.shrink();
     return ColoredBox(
       color: AppColors.surface,
       child: SafeArea(
