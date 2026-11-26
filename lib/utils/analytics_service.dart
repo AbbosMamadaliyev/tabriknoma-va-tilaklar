@@ -26,4 +26,5 @@ class AnalyticsKeys {
   static const String sendPhoto = 'send_photo';
   static const String moreScreen = 'more_screen';
   static const String ramadanTimes = 'ramadan_times';
+  static const String nomalarBannerClick = 'nomalar_banner_click';
 }

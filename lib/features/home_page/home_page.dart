@@ -5,6 +5,7 @@ import 'package:tabriklar/assets/colors/app_colors.dart';
 import 'package:tabriklar/assets/themes/theme.dart';
 import 'package:tabriklar/core/ui/app_ui.dart';
 import 'package:tabriklar/core/ui/category_visuals.dart';
+import 'package:tabriklar/features/home_page/widgets/nomalar_banner.dart';
 import 'package:tabriklar/features/home_page/widgets/ramadan_time_widget.dart';
 import 'package:tabriklar/generated/locale_keys.g.dart';
 import 'package:tabriklar/main_navigation.dart';
@@ -77,6 +78,9 @@ class HomePageBody extends StatelessWidget {
         ),
 
         const RamadanTimeWidget(),
+
+        const SizedBox(height: AppSpace.xxl + 4),
+        const NomalarBanner(),
 
         const SizedBox(height: AppSpace.xxl + 4),
         SectionLabel(LocaleKeys.categories.tr()),

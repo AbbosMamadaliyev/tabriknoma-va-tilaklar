@@ -26,6 +26,7 @@ abstract class  LocaleKeys {
   static const more = 'more';
   static const categories = 'categories';
   static const for_today = 'for_today';
+  static const online_invitations = 'online_invitations';
   static const search = 'search';
   static const nothing_found = 'nothing_found';
   static const nothing_found_hint = 'nothing_found_hint';
